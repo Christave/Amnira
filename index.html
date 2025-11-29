@@ -1,0 +1,2194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Omnira - Your gateway to innovative earning opportunities">
+    <title>Omnira - Digital Real Estate Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-bg: linear-gradient(135deg, #05103a 0%, #0b2a66 100%);
+            --section-bg-1: #0a1a4a;
+            --section-bg-2: #0f2458;
+            --section-bg-3: #142c66;
+            --accent-green: #41f06a;
+            --light-green: #6bf04b;
+            --accent-cyan: #37e6d6;
+            --accent-purple: #8a2be2;
+            --text-heading: #f7f9fb;
+            --text-body: #dbe6ff;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --container-max-width: 1200px;
+            --container-padding: 24px;
+            --border-radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--primary-bg);
+            color: var(--text-body);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            color: var(--text-heading);
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            max-width: var(--container-max-width);
+            margin: 0 auto;
+            padding: 0 var(--container-padding);
+        }
+
+        section {
+            padding: 5rem 0;
+        }
+
+        .bg-section-1 {
+            background: var(--section-bg-1);
+        }
+
+        .bg-section-2 {
+            background: var(--section-bg-2);
+        }
+
+        .bg-section-3 {
+            background: var(--section-bg-3);
+        }
+
+        /* Header - Fixed Layout */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(5, 16, 58, 0.95);
+            backdrop-filter: blur(10px);
+            transition: var(--transition);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        header.scrolled {
+            background: rgba(5, 16, 58, 0.98);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem var(--container-padding);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: var(--text-heading);
+            z-index: 1001;
+        }
+
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, var(--light-green), var(--accent-cyan));
+            border-radius: 8px;
+            margin-right: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #05103a;
+            font-size: 1.2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-links li {
+            position: relative;
+        }
+
+        .nav-links a {
+            color: var(--text-body);
+            transition: var(--transition);
+            font-weight: 500;
+            font-size: 1rem;
+            padding: 0.5rem 0;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-cyan);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-cyan);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Regular Buttons */
+        .btn-primary {
+            display: inline-block;
+            padding: 12px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: var(--transition);
+            cursor: pointer;
+            text-align: center;
+            background: var(--accent-green);
+            color: #000;
+            border: none;
+            box-shadow: 0 4px 15px rgba(65, 240, 106, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(65, 240, 106, 0.5);
+        }
+
+        .btn-secondary {
+            display: inline-block;
+            padding: 12px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: var(--transition);
+            cursor: pointer;
+            text-align: center;
+            background: transparent;
+            color: var(--text-heading);
+            border: 2px solid var(--accent-cyan);
+            box-shadow: 0 4px 15px rgba(55, 230, 214, 0.2);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(55, 230, 214, 0.1);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(55, 230, 214, 0.3);
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: var(--text-heading);
+            font-size: 1.5rem;
+            z-index: 1001;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding-top: 10rem;
+            padding-bottom: 6rem;
+            background: linear-gradient(135deg, #0a1a4a 0%, #142c66 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80') no-repeat center center;
+            background-size: cover;
+            opacity: 0.1;
+            z-index: -1;
+        }
+
+        .hero-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4rem;
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            transform: perspective(1000px) rotateY(-10deg);
+            transition: var(--transition);
+        }
+
+        .hero-image img:hover {
+            transform: perspective(1000px) rotateY(-5deg);
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 2.5rem;
+        }
+
+        /* About Section */
+        .about-container {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+        }
+
+        .about-image {
+            flex: 1;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: var(--border-radius);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .about-content {
+            flex: 1;
+        }
+
+        .vision-mission {
+            display: flex;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .vision, .mission {
+            flex: 1;
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            backdrop-filter: blur(10px);
+        }
+
+        .core-values {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .value-card {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            backdrop-filter: blur(10px);
+            text-align: center;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .team-member {
+            text-align: center;
+        }
+
+        .team-member img {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Features Section */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            transition: var(--transition);
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border-color: rgba(55, 230, 214, 0.3);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1.5rem;
+            background: rgba(55, 230, 214, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--accent-cyan);
+        }
+
+        .feature-btn {
+            margin-top: 1.5rem;
+        }
+
+        /* Blog Section */
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .blog-card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            cursor: pointer;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .blog-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: var(--border-radius);
+            margin-bottom: 1rem;
+        }
+
+        .blog-card h3 {
+            margin-bottom: 1rem;
+        }
+
+        .blog-card p {
+            margin-bottom: 1.5rem;
+        }
+
+        .blog-full {
+            display: none;
+            padding: 2rem;
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            backdrop-filter: blur(10px);
+            margin-top: 2rem;
+        }
+
+        .blog-full.active {
+            display: block;
+        }
+
+        .blog-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .blog-full img {
+            width: 100%;
+            max-height: 400px;
+            object-fit: cover;
+            border-radius: var(--border-radius);
+            margin-bottom: 2rem;
+        }
+
+        .back-to-blogs {
+            display: inline-block;
+            margin-bottom: 2rem;
+            color: var(--accent-cyan);
+            font-weight: 600;
+            cursor: pointer;
+            padding: 8px 16px;
+            border: 1px solid var(--accent-cyan);
+            border-radius: 4px;
+            transition: var(--transition);
+        }
+
+        .back-to-blogs:hover {
+            background: rgba(55, 230, 214, 0.1);
+            text-decoration: none;
+        }
+
+        /* Pricing Section */
+        .pricing-container {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .pricing-card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 3rem 2rem;
+            flex: 1;
+            min-width: 300px;
+            max-width: 350px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .pricing-card.featured {
+            border-color: var(--accent-cyan);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pricing-card.popular {
+            border-color: var(--accent-green);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pricing-card.popular::before {
+            content: "POPULAR";
+            position: absolute;
+            top: 20px;
+            right: -30px;
+            background: var(--accent-green);
+            color: #05103a;
+            padding: 5px 30px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transform: rotate(45deg);
+        }
+
+        .price {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--text-heading);
+            margin: 1rem 0;
+        }
+
+        .price span {
+            font-size: 1rem;
+            color: var(--text-body);
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin: 2rem 0;
+            text-align: left;
+        }
+
+        .pricing-features li {
+            margin-bottom: 1rem;
+            padding-left: 2rem;
+            position: relative;
+        }
+
+        .pricing-features li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--accent-green);
+            font-weight: bold;
+        }
+
+        .pricing-features li.not-included::before {
+            content: "✕";
+            color: #ff4757;
+        }
+
+        /* Merchants Section */
+        .merchant-card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 3rem;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .merchant-info {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            margin-top: 2rem;
+        }
+
+        .merchant-details {
+            text-align: left;
+        }
+
+        .verified-badge {
+            display: inline-flex;
+            align-items: center;
+            background: rgba(65, 240, 106, 0.2);
+            color: var(--accent-green);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+
+        .verified-badge::before {
+            content: "✓";
+            margin-right: 5px;
+        }
+
+        /* FAQ Section */
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            margin-bottom: 1rem;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .faq-question {
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .faq-question:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .faq-question::after {
+            content: "+";
+            font-size: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .faq-item.active .faq-question::after {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            padding: 0 1.5rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .faq-item.active .faq-answer {
+            padding-bottom: 1.5rem;
+            max-height: 500px;
+        }
+
+        /* Payment Modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: var(--primary-bg);
+            border-radius: var(--border-radius);
+            padding: 3rem;
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+            transform: translateY(50px);
+            transition: transform 0.5s ease;
+        }
+
+        .modal.active .modal-content {
+            transform: translateY(0);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--text-heading);
+            cursor: pointer;
+        }
+
+        .modal h3 {
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .payment-options {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .payment-option {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .payment-option:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .payment-option input {
+            margin-right: 1rem;
+        }
+
+        .payment-icon {
+            width: 40px;
+            height: 40px;
+            margin-right: 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: var(--border-radius);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-heading);
+            transition: var(--transition);
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 0 2px rgba(55, 230, 214, 0.2);
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .footer-column h4 {
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: var(--text-body);
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-cyan);
+        }
+
+        .newsletter p {
+            margin-bottom: 1rem;
+        }
+
+        .newsletter-form {
+            display: flex;
+            margin-bottom: 1rem;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 50px 0 0 50px;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-heading);
+        }
+
+        .newsletter-form button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 0 50px 50px 0;
+            background: var(--accent-green);
+            color: #05103a;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .newsletter-form button:hover {
+            background: var(--accent-cyan);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--accent-green);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Page Views */
+        .page {
+            display: none;
+            padding-top: 8rem;
+            min-height: 100vh;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: rgba(5, 16, 58, 0.98);
+            backdrop-filter: blur(10px);
+            padding: 6rem 2rem 2rem;
+            transform: translateX(-100%);
+            transition: var(--transition);
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+        }
+
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+
+        .mobile-nav-links {
+            list-style: none;
+            text-align: center;
+            width: 100%;
+            margin-top: 2rem;
+        }
+
+        .mobile-nav-links li {
+            margin-bottom: 2rem;
+        }
+
+        .mobile-nav-links a {
+            font-size: 1.5rem;
+            font-weight: 500;
+            color: var(--text-body);
+            transition: var(--transition);
+        }
+
+        .mobile-nav-links a:hover {
+            color: var(--accent-cyan);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1023px) {
+            h1 {
+                font-size: 2.8rem;
+            }
+
+            h2 {
+                font-size: 2.2rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .hero-container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .about-container {
+                flex-direction: column;
+            }
+
+            .vision-mission {
+                flex-direction: column;
+            }
+
+            .core-values {
+                grid-template-columns: 1fr;
+            }
+
+            .team-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .blog-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .merchant-info {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+
+            .merchant-details {
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 767px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+
+            h2 {
+                font-size: 1.8rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .hero-buttons .btn-primary, .hero-buttons .btn-secondary {
+                width: 100%;
+                max-width: 280px;
+                margin-bottom: 1rem;
+            }
+
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pricing-container {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .pricing-card {
+                width: 100%;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animation Classes */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <div class="container header-container">
+            <a href="#" class="logo" onclick="showPage('home')">
+                <div class="logo-icon">O</div>
+                Omnira
+            </a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#" onclick="showPage('home')">Home</a></li>
+                    <li><a href="#" onclick="showPage('about')">About</a></li>
+                    <li><a href="#" onclick="showPage('features')">Features</a></li>
+                    <li><a href="#" onclick="showPage('blog')">Blog</a></li>
+                    <li><a href="#" onclick="showPage('pricing')">Pricing</a></li>
+                    <li><a href="#" onclick="showPage('merchants')">Merchants</a></li>
+                    <li><a href="#" onclick="showPage('faq')">FAQ</a></li>
+                </ul>
+            </nav>
+            <button class="hamburger" id="hamburger">☰</button>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div class="mobile-menu" id="mobileMenu">
+            <ul class="mobile-nav-links">
+                <li><a href="#" onclick="showPage('home')">Home</a></li>
+                <li><a href="#" onclick="showPage('about')">About</a></li>
+                <li><a href="#" onclick="showPage('features')">Features</a></li>
+                <li><a href="#" onclick="showPage('blog')">Blog</a></li>
+                <li><a href="#" onclick="showPage('pricing')">Pricing</a></li>
+                <li><a href="#" onclick="showPage('merchants')">Merchants</a></li>
+                <li><a href="#" onclick="showPage('faq')">FAQ</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Home Page -->
+    <div id="home" class="page active">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container hero-container">
+                <div class="hero-content fade-in">
+                    <h1>Era of Ownership with Omnira Digital Real Estate</h1>
+                    <p>Omnira Digital Real Estate. Welcome to a new era of ownership. Buy valuable virtual properties, build your portfolio, and sell for profit as their value grows. Own the future.</p>
+                    <div class="hero-buttons">
+                        <a href="#" onclick="showPage('pricing')" class="btn-primary">Get Started</a>
+                        <a href="#" onclick="showPage('features')" class="btn-secondary">Learn More</a>
+                    </div>
+                </div>
+                <div class="hero-image fade-in">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Person using smartphone with earning app">
+                </div>
+            </div>
+        </section>
+
+        <!-- About Preview Section -->
+        <section class="about-preview bg-section-1">
+            <div class="container">
+                <h2 class="fade-in">About Omnira</h2>
+                <div class="about-container fade-in">
+                    <div class="about-image">
+                        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Omnira platform overview">
+                    </div>
+                    <div class="about-content">
+                        <h3>Pioneering the future of opportunity, one step at a time.</h3>
+                        <p>Omnira is an innovative, people driven, and globally connected ecosystem built to redefine wealth creation and personal growth. Our purpose is to merge technology, community, and opportunity into one seamless platform where individuals can thrive.</p>
+                        <p>With Omnira, you gain access to a dynamic affiliate marketing network, premium skill acquisition programs, and our groundbreaking walk-and-earn technology that transforms your daily steps into real income.</p>
+                        <a href="#" onclick="showPage('about')" class="btn-secondary">Learn More About Us</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Preview Section -->
+        <section class="features-preview bg-section-2">
+            <div class="container">
+                <h2 class="fade-in">How You Can Earn</h2>
+                <div class="features-grid">
+                    <div class="feature-card fade-in">
+                        <div class="feature-icon">🎮</div>
+                        <h3>Play Games & Earn</h3>
+                        <p>Enjoy fun mobile games and earn rewards for your performance and time spent playing.</p>
+                        <a href="#" class="btn-primary start-now-btn">Start Now</a>
+                    </div>
+                    <div class="feature-card fade-in">
+                        <div class="feature-icon">📱</div>
+                        <h3>Share Omnira Content</h3>
+                        <p>Post Omnira content on your WhatsApp and Telegram status to earn daily rewards.</p>
+                        <a href="#" class="btn-primary start-now-btn">Start Now</a>
+                    </div>
+                    <div class="feature-card fade-in">
+                        <div class="feature-icon">🎤</div>
+                        <h3>Voice Yaps</h3>
+                        <p>Create and share audio content about Omnira on your social handles and earn commissions.</p>
+                        <a href="#" class="btn-primary start-now-btn">Start Now</a>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 3rem;">
+                    <a href="#" onclick="showPage('features')" class="btn-secondary">View All Features</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Blog Preview Section -->
+        <section class="blog-preview bg-section-3">
+            <div class="container">
+                <h2 class="fade-in">Latest From Our Blog</h2>
+                <div class="blog-grid">
+                    <div class="blog-card fade-in" data-blog="1">
+                        <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Beginner Guide" class="blog-image">
+                        <h3>Omnira Beginner Guide: How to Make Your First 100,000 FCFA</h3>
+                        <p>Learn the step-by-step process to start earning on Omnira and reach your first 100,000 FCFA milestone.</p>
+                        <a href="#" class="btn-secondary read-more-btn">Read More</a>
+                    </div>
+                    <div class="blog-card fade-in" data-blog="2">
+                        <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Testimonials" class="blog-image">
+                        <h3>Is Omnira Legit? User Testimonials and Reviews</h3>
+                        <p>Hear from real users about their experiences earning with Omnira and whether it's a legitimate platform.</p>
+                        <a href="#" class="btn-secondary read-more-btn">Read More</a>
+                    </div>
+                    <div class="blog-card fade-in" data-blog="3">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Tips and Tricks" class="blog-image">
+                        <h3>Tips and Tricks to Maximize Your Earnings on Omnira</h3>
+                        <p>Discover expert strategies to optimize your time on Omnira and increase your earning potential.</p>
+                        <a href="#" class="btn-secondary read-more-btn">Read More</a>
+                    </div>
+                    <div class="blog-card fade-in" data-blog="4">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Upcoming Features" class="blog-image">
+                        <h3>Upcoming Features: What's New in Omnira Development</h3>
+                        <p>Get a sneak peek at the new earning opportunities and features our developers are working on.</p>
+                        <a href="#" class="btn-secondary read-more-btn">Read More</a>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 3rem;">
+                    <a href="#" onclick="showPage('blog')" class="btn-secondary">See More Blogs</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing Preview Section -->
+        <section class="pricing-preview bg-section-1">
+            <div class="container">
+                <h2 class="fade-in">Choose Your Plan</h2>
+                <div class="pricing-container">
+                    <div class="pricing-card fade-in" data-plan="silver">
+                        <h3>Silver Plan</h3>
+                        <div class="price">15,000<span> FCFA</span></div>
+                        <ul class="pricing-features">
+                            <li>Basic walk-to-earn rewards</li>
+                            <li>Access to community discussions</li>
+                            <li>Entry-level games</li>
+                            <li>Standard customer support</li>
+                        </ul>
+                        <a href="#" class="btn-secondary select-plan-btn">Select Plan</a>
+                    </div>
+                    <div class="pricing-card popular fade-in" data-plan="gold">
+                        <h3>Gold Plan</h3>
+                        <div class="price">30,000<span> FCFA</span></div>
+                        <ul class="pricing-features">
+                            <li>Premium walk-to-earn multipliers</li>
+                            <li>Access to all community features</li>
+                            <li>All games unlocked</li>
+                            <li>Priority customer support</li>
+                            <li>Content sharing rewards</li>
+                        </ul>
+                        <a href="#" class="btn-primary select-plan-btn">Select Plan</a>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 3rem;">
+                    <a href="#" onclick="showPage('pricing')" class="btn-secondary">View All Plans</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Preview Section -->
+        <section class="faq-preview bg-section-2">
+            <div class="container">
+                <h2 class="fade-in">Frequently Asked Questions</h2>
+                <div class="faq-container">
+                    <div class="faq-item fade-in">
+                        <div class="faq-question">How do I get started with Omnira?</div>
+                        <div class="faq-answer">
+                            <p>To get started, you need to purchase an activation key either directly through our plans or from a trusted merchant. Once you have your key, you can create your account and start earning immediately.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item fade-in">
+                        <div class="faq-question">How much can I realistically earn with Omnira?</div>
+                        <div class="faq-answer">
+                            <p>Earnings vary based on your activity level and the plan you choose. Active users on our Silver plan typically earn 10,000-30,000 FCFA monthly, while Gold and Diamond users can earn 50,000-150,000 FCFA or more with consistent participation.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item fade-in">
+                        <div class="faq-question">How do I withdraw my earnings?</div>
+                        <div class="faq-answer">
+                            <p>You can withdraw your earnings through mobile money (Orange Money, MTN Mobile Money) or bank transfer. Withdrawals typically process within 24-48 hours.</p>
+                        </div>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 3rem;">
+                    <a href="#" onclick="showPage('faq')" class="btn-secondary">View All FAQs</a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- About Page -->
+    <div id="about" class="page">
+        <section class="about-hero bg-section-1">
+            <div class="container">
+                <h1 class="fade-in">About Omnira</h1>
+                <p class="fade-in" style="text-align: center; max-width: 800px; margin: 0 auto;">Pioneering the future of opportunity, one step at a time.</p>
+            </div>
+        </section>
+
+        <section class="about-detail bg-section-2">
+            <div class="container">
+                <div class="about-container fade-in">
+                    <div class="about-content">
+                        <h2 style="text-align: left;">What is Omnira?</h2>
+                        <p>Omnira is an innovative, people driven, and globally connected ecosystem built to redefine wealth creation and personal growth. Our purpose is to merge technology, community, and opportunity into one seamless platform where individuals can thrive.</p>
+                        <p>With Omnira, you gain access to a dynamic affiliate marketing network, premium skill acquisition programs, and our groundbreaking walk-and-earn technology that transforms your daily steps into real income. Beyond this, we're creating a comprehensive ecosystem that includes digital real estate, gaming rewards, and community engagement incentives.</p>
+                    </div>
+                    <div class="about-image">
+                        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Omnira platform overview">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mission-vision bg-section-3">
+            <div class="container">
+                <div class="vision-mission fade-in">
+                    <div class="mission">
+                        <h3>Our Mission</h3>
+                        <p>To merge technology, community, and opportunity into one seamless platform that redefines wealth creation and empowers individuals across the globe to achieve financial freedom and personal growth.</p>
+                    </div>
+                    <div class="vision">
+                        <h3>Our Vision</h3>
+                        <p>To build a world where everyone has access to financial empowerment through innovative technology and community-driven opportunities, regardless of their background or location.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="core-values-section bg-section-1">
+            <div class="container">
+                <h2 class="fade-in">Our Core Values</h2>
+                <div class="core-values fade-in">
+                    <div class="value-card">
+                        <h4>Innovation</h4>
+                        <p>We continuously push the boundaries of technology to create forward-thinking solutions that deliver real value.</p>
+                    </div>
+                    <div class="value-card">
+                        <h4>Community</h4>
+                        <p>We believe in the power of connection, fostering a supportive and collaborative global network.</p>
+                    </div>
+                    <div class="value-card">
+                        <h4>Integrity</h4>
+                        <p>We maintain transparency and honesty in all our operations and communications with our community.</p>
+                    </div>
+                    <div class="value-card">
+                        <h4>Empowerment</h4>
+                        <p>We're committed to empowering individuals with the tools and opportunities for financial independence.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="team-section bg-section-2">
+            <div class="container">
+                <h2 class="fade-in">Meet the Team</h2>
+                <p class="fade-in" style="text-align: center; margin-bottom: 3rem;">We are a passionate team of innovators, thinkers, and builders dedicated to making Omnira a success for everyone.</p>
+                <div class="team-grid fade-in">
+                    <div class="team-member">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Founder/CEO">
+                        <h4>Alex Chen</h4>
+                        <p>Founder & CEO</p>
+                    </div>
+                    <div class="team-member">
+                        <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Chief Technology Officer">
+                        <h4>Samuel Johnson</h4>
+                        <p>Chief Technology Officer</p>
+                    </div>
+                    <div class="team-member">
+                        <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Head of Product">
+                        <h4>Amina Bello</h4>
+                        <p>Head of Product</p>
+                    </div>
+                    <div class="team-member">
+                        <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Community Manager">
+                        <h4>Grace Okafor</h4>
+                        <p>Community Manager</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Features Page -->
+    <div id="features" class="page">
+        <section class="features-hero bg-section-1">
+            <div class="container">
+                <h1 class="fade-in">How You Can Earn with Omnira</h1>
+                <p class="fade-in" style="text-align: center; max-width: 800px; margin: 0 auto;">Discover all the ways you can generate income through our innovative platform</p>
+            </div>
+        </section>
+
+        <section class="features-full bg-section-2">
+            <div class="container">
+                <div class="features-grid">
+                    <div class="feature-card fade-in">
+                        <div class="feature-icon">🎮</div>
+                        <h3>Play Games & Earn</h3>
+                        <p>Enjoy fun mobile games and earn rewards for your performance and time spent playing. The more you play, the more you earn!</p>
+                        <a href="#" class="btn-primary start-now-btn">Start Now</a>
+                    </div>
+                    <div class="feature-card fade-in">
+                        <div class="feature-icon">📱</div>
+                        <h3>Share Omnira Content</h3>
+                        <p>Post Omnira content on your WhatsApp and Telegram status to earn daily rewards. Simple sharing, consistent earnings.</p>
+                        <a href="#" class="btn-primary start-now-btn">Start Now</a>
+                    </div>
+                    <div class="feature-card fade-in">
+                        <div class="feature-icon">🎤</div>
+                        <h3>Voice Yaps</h3>
+                        <p>Create and share audio content about Omnira on your social handles and earn commissions. Your voice, your earnings.</p>
+                        <a href="#" class="btn-primary start-now-btn">Start Now</a>
+                    </div>
+                    <div class="feature-card fade-in">
+                        <div class="feature-icon">🚶</div>
+                        <h3>Walk & Earn</h3>
+                        <p>Get rewarded for staying active. Convert your daily steps into valuable earnings with our innovative walk-to-earn technology.</p>
+                        <a href="#" class="btn-primary start-now-btn">Start Now</a>
+                    </div>
+                    <div class="feature-card fade-in">
+                        <div class="feature-icon">🏆</div>
+                        <h3>Monthly Contests</h3>
+                        <p>Participate in our monthly challenges and earn up to 250,000 FCFA in prizes. Compete with others and win big!</p>
+                        <a href="#" class="btn-primary start-now-btn">Start Now</a>
+                    </div>
+                    <div class="feature-card fade-in">
+                        <div class="feature-icon">💼</div>
+                        <h3>Digital Real Estate</h3>
+                        <p>Invest in virtual properties and digital assets that appreciate over time. Build your portfolio in the metaverse.</p>
+                        <a href="#" class="btn-primary start-now-btn">Start Now</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Blog Page -->
+    <div id="blog" class="page">
+        <section class="blog-hero bg-section-1">
+            <div class="container">
+                <h1 class="fade-in">Omnira Blog</h1>
+                <p class="fade-in" style="text-align: center; max-width: 800px; margin: 0 auto;">Stay updated with the latest news, tips, and success stories from the Omnira community</p>
+            </div>
+        </section>
+
+        <section class="blog-full bg-section-2">
+            <div class="container">
+                <div class="blog-grid">
+                    <div class="blog-card fade-in" data-blog="1">
+                        <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Beginner Guide" class="blog-image">
+                        <h3>Omnira Beginner Guide: How to Make Your First 100,000 FCFA</h3>
+                        <p>Learn the step-by-step process to start earning on Omnira and reach your first 100,000 FCFA milestone.</p>
+                        <a href="#" class="btn-secondary read-more-btn">Read More</a>
+                    </div>
+                    <div class="blog-card fade-in" data-blog="2">
+                        <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Testimonials" class="blog-image">
+                        <h3>Is Omnira Legit? User Testimonials and Reviews</h3>
+                        <p>Hear from real users about their experiences earning with Omnira and whether it's a legitimate platform.</p>
+                        <a href="#" class="btn-secondary read-more-btn">Read More</a>
+                    </div>
+                    <div class="blog-card fade-in" data-blog="3">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Tips and Tricks" class="blog-image">
+                        <h3>Tips and Tricks to Maximize Your Earnings on Omnira</h3>
+                        <p>Discover expert strategies to optimize your time on Omnira and increase your earning potential.</p>
+                        <a href="#" class="btn-secondary read-more-btn">Read More</a>
+                    </div>
+                    <div class="blog-card fade-in" data-blog="4">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Upcoming Features" class="blog-image">
+                        <h3>Upcoming Features: What's New in Omnira Development</h3>
+                        <p>Get a sneak peek at the new earning opportunities and features our developers are working on.</p>
+                        <a href="#" class="btn-secondary read-more-btn">Read More</a>
+                    </div>
+                </div>
+
+                <!-- Blog Detail Views -->
+                <div id="blog-detail-1" class="blog-full">
+                    <div class="blog-content">
+                        <div class="back-to-blogs" onclick="hideBlogDetail()">← Back to Blogs</div>
+                        <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Beginner Guide">
+                        <h2>Omnira Beginner Guide: How to Make Your First 100,000 FCFA</h2>
+                        <p>Welcome to Omnira! If you're new to the platform and wondering how to start earning, this comprehensive guide will walk you through the steps to reach your first 100,000 FCFA milestone.</p>
+                        
+                        <h3>Step 1: Get Your Activation Key</h3>
+                        <p>The first step to joining Omnira is getting an activation key. You can purchase one directly through our platform or from verified merchants. Choose the plan that best fits your goals - Silver, Gold, or Diamond.</p>
+                        
+                        <h3>Step 2: Complete Your Profile</h3>
+                        <p>Once you have your activation key, create your Omnira account and complete your profile. A complete profile helps us personalize your earning opportunities and connect you with relevant content.</p>
+                        
+                        <h3>Step 3: Explore Earning Methods</h3>
+                        <p>Omnira offers multiple ways to earn. Start with the methods that align with your interests and schedule:</p>
+                        <ul>
+                            <li><strong>Walk-to-Earn:</strong> Connect your fitness tracker and earn for every step you take</li>
+                            <li><strong>Content Sharing:</strong> Share Omnira content on your social media and earn daily rewards</li>
+                            <li><strong>Voice Yaps:</strong> Create audio content about Omnira and earn commissions</li>
+                            <li><strong>Gaming:</strong> Play mobile games and earn based on your performance</li>
+                            <li><strong>Digital Real Estate:</strong> Invest in virtual properties that appreciate over time</li>
+                        </ul>
+                        
+                        <h3>Step 4: Set Daily Goals</h3>
+                        <p>Consistency is key to maximizing your earnings. Set daily goals for each earning method and track your progress in the Omnira app.</p>
+                        
+                        <h3>Step 5: Join the Community</h3>
+                        <p>Connect with other Omnira users in our community forums. Share tips, strategies, and success stories to learn from experienced earners.</p>
+                        
+                        <h3>Step 6: Withdraw Your Earnings</h3>
+                        <p>Once you've accumulated earnings, you can withdraw them through mobile money or bank transfer. Withdrawals typically process within 24-48 hours.</p>
+                        
+                        <p>With consistent effort and strategic use of all earning methods, many users reach their first 100,000 FCFA within 2-3 months. Remember, the more active you are across different earning methods, the faster you'll reach your goals!</p>
+                    </div>
+                </div>
+
+                <div id="blog-detail-2" class="blog-full">
+                    <div class="blog-content">
+                        <div class="back-to-blogs" onclick="hideBlogDetail()">← Back to Blogs</div>
+                        <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Testimonials">
+                        <h2>Is Omnira Legit? User Testimonials and Reviews</h2>
+                        <p>With so many online earning platforms available, it's natural to wonder if Omnira is legitimate. We've gathered testimonials from real users to help you make an informed decision.</p>
+                        
+                        <h3>What Users Are Saying</h3>
+                        
+                        <h4>Sarah K., Accra - Gold Plan User</h4>
+                        <p>"I was skeptical at first, but after three months with Omnira, I'm earning consistently. The walk-to-earn feature is my favorite - I get paid for my morning walks! I've withdrawn over 150,000 FCFA so far, and the payments always come through."</p>
+                        
+                        <h4>Michael T., Lagos - Diamond Plan User</h4>
+                        <p>"As a digital content creator, I love the voice yaps feature. I record short audio clips about my Omnira experience and share them on my social media. The commissions add up quickly, and I've made connections with other creators in the community."</p>
+                        
+                        <h4>Amina J., Dakar - Silver Plan User</h4>
+                        <p>"I started with the Silver plan to test the platform. The gaming feature is fun, and I earn while playing during my commute. I've upgraded to Gold now that I understand how everything works. The customer support team is responsive and helpful."</p>
+                        
+                        <h4>David M., Abidjan - Community Manager</h4>
+                        <p>"I've been with Omnira since the early days. What impressed me most is the transparency of the platform. All earning calculations are clear, and withdrawals are processed reliably. The team behind Omnira is committed to creating real value for users."</p>
+                        
+                        <h3>Key Indicators of Legitimacy</h3>
+                        <ul>
+                            <li><strong>Transparent Earning Structure:</strong> Clear explanations of how each earning method works</li>
+                            <li><strong>Verified Payment Proof:</strong> Users consistently receive their earnings</li>
+                            <li><strong>Active Community:</strong> Thousands of engaged users across Africa</li>
+                            <li><strong>Responsive Support:</strong> Help is available when users need it</li>
+                            <li><strong>Continuous Improvement:</strong> Regular updates and new features based on user feedback</li>
+                        </ul>
+                        
+                        <p>While no platform can guarantee specific earnings for every user, Omnira provides genuine opportunities to earn through various activities. The key to success is consistency and exploring multiple earning methods that fit your lifestyle.</p>
+                    </div>
+                </div>
+
+                <div id="blog-detail-3" class="blog-full">
+                    <div class="blog-content">
+                        <div class="back-to-blogs" onclick="hideBlogDetail()">← Back to Blogs</div>
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Tips and Tricks">
+                        <h2>Tips and Tricks to Maximize Your Earnings on Omnira</h2>
+                        <p>Want to boost your Omnira earnings? These proven strategies from top earners will help you make the most of your time on the platform.</p>
+                        
+                        <h3>1. Diversify Your Earning Methods</h3>
+                        <p>Don't rely on just one earning method. The most successful users combine multiple approaches:</p>
+                        <ul>
+                            <li>Use walk-to-earn during your daily routine</li>
+                            <li>Share content during peak social media hours</li>
+                            <li>Play games during downtime</li>
+                            <li>Create voice content when you have creative energy</li>
+                        </ul>
+                        
+                        <h3>2. Optimize Your Walk-to-Earn Strategy</h3>
+                        <p>Walking is something most of us do daily. Make it count:</p>
+                        <ul>
+                            <li>Take the stairs instead of the elevator</li>
+                            <li>Park further away from destinations</li>
+                            <li>Take walking breaks during work</li>
+                            <li>Schedule walking meetings when possible</li>
+                        </ul>
+                        
+                        <h3>3. Master Content Sharing</h3>
+                        <p>Effective content sharing can significantly boost your earnings:</p>
+                        <ul>
+                            <li>Post at optimal times (early morning, lunchtime, evening)</li>
+                            <li>Add personal commentary to shared content</li>
+                            <li>Use relevant hashtags to reach more people</li>
+                            <li>Engage with comments on your shared posts</li>
+                        </ul>
+                        
+                        <h3>4. Leverage Voice Yaps Effectively</h3>
+                        <p>Your voice can be a powerful earning tool:</p>
+                        <ul>
+                            <li>Share authentic experiences rather than sales pitches</li>
+                            <li>Focus on topics you're passionate about</li>
+                            <li>Keep recordings concise and engaging</li>
+                            <li>Promote your voice content across platforms</li>
+                        </ul>
+                        
+                        <h3>5. Strategic Gaming</h3>
+                        <p>Not all games are equal for earning:</p>
+                        <ul>
+                            <li>Focus on games with higher reward rates</li>
+                            <li>Set time limits to avoid burnout</li>
+                            <li>Take advantage of bonus periods</li>
+                            <li>Join gaming challenges for extra rewards</li>
+                        </ul>
+                        
+                        <h3>6. Community Engagement</h3>
+                        <p>The Omnira community is a valuable resource:</p>
+                        <ul>
+                            <li>Participate in forum discussions</li>
+                            <li>Share your successful strategies</li>
+                            <li>Learn from other users' experiences</li>
+                            <li>Collaborate on content creation</li>
+                        </ul>
+                        
+                        <h3>7. Regular Withdrawals</h3>
+                        <p>Don't let your earnings sit idle:</p>
+                        <ul>
+                            <li>Set withdrawal goals (e.g., withdraw every 25,000 FCFA)</li>
+                            <li>Reinvest some earnings into higher-tier plans</li>
+                            <li>Track your earning patterns to optimize timing</li>
+                        </ul>
+                        
+                        <p>Remember, consistency is more important than intensity. Regular, sustainable activity across multiple earning methods will yield better long-term results than sporadic bursts of intense activity.</p>
+                    </div>
+                </div>
+
+                <div id="blog-detail-4" class="blog-full">
+                    <div class="blog-content">
+                        <div class="back-to-blogs" onclick="hideBlogDetail()">← Back to Blogs</div>
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Upcoming Features">
+                        <h2>Upcoming Features: What's New in Omnira Development</h2>
+                        <p>At Omnira, we're constantly working to enhance your earning experience. Here's a look at some exciting features currently in development.</p>
+                        
+                        <h3>Enhanced Digital Real Estate Platform</h3>
+                        <p>We're expanding our digital real estate offerings with new features:</p>
+                        <ul>
+                            <li><strong>Virtual Property Marketplace:</strong> Buy, sell, and trade virtual properties with other users</li>
+                            <li><strong>Property Development Tools:</strong> Enhance your digital properties to increase their value</li>
+                            <li><strong>Rental Income Options:</strong> Earn passive income by renting out your digital properties</li>
+                            <li><strong>Neighborhood Clustering:</strong> Group properties together to create valuable digital communities</li>
+                        </ul>
+                        
+                        <h3>Advanced Social Features</h3>
+                        <p>Connect and collaborate with other Omnira users:</p>
+                        <ul>
+                            <li><strong>Team Challenges:</strong> Form teams and compete in group earning challenges</li>
+                            <li><strong>Mentorship Program:</strong> Connect new users with experienced earners</li>
+                            <li><strong>Content Collaboration:</strong> Work with other users to create engaging content</li>
+                            <li><strong>Live Events:</strong> Participate in virtual events with special earning opportunities</li>
+                        </ul>
+                        
+                        <h3>Enhanced Mobile Experience</h3>
+                        <p>Our mobile app is getting a major upgrade:</p>
+                        <ul>
+                            <li><strong>Offline Mode:</strong> Track activities even when you're offline</li>
+                            <li><strong>Advanced Analytics:</strong> Detailed insights into your earning patterns</li>
+                            <li><strong>Personalized Recommendations:</strong> AI-powered suggestions to optimize your earnings</li>
+                            <li><strong>Integrated Wallet:</strong> Manage all your earnings and transactions in one place</li>
+                        </ul>
+                        
+                        <h3>New Earning Methods</h3>
+                        <p>We're developing additional ways to earn on the platform:</p>
+                        <ul>
+                            <li><strong>Learning-to-Earn:</strong> Complete educational content and earn rewards</li>
+                            <li><strong>Survey Participation:</strong> Share your opinions on various topics</li>
+                            <li><strong>Micro-Tasks:</strong> Complete small tasks for quick earnings</li>
+                            <li><strong>Creative Challenges:</strong> Participate in design and content creation contests</li>
+                        </ul>
+                        
+                        <h3>Expanded Payment Options</h3>
+                        <p>We're working to make withdrawals easier and faster:</p>
+                        <ul>
+                            <li><strong>Cryptocurrency Withdrawals:</strong> Option to receive earnings in popular cryptocurrencies</li>
+                            <li><strong>Instant Transfers:</strong> Reduced processing time for withdrawals</li>
+                            <li><strong>Regional Payment Methods:</strong> Support for more local payment options across Africa</li>
+                            <li><strong>Auto-Withdrawal Scheduling:</strong> Set up automatic withdrawals at regular intervals</li>
+                        </ul>
+                        
+                        <h3>When to Expect These Features</h3>
+                        <p>We're rolling out these updates in phases over the next several months. Some features will be available to all users, while others may be exclusive to certain plan tiers. Stay tuned to our blog and community announcements for specific release dates.</p>
+                        
+                        <p>Your feedback is crucial to our development process. If you have suggestions for new features or improvements, please share them in our community forums. Together, we're building the future of accessible earning opportunities!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Pricing Page -->
+    <div id="pricing" class="page">
+        <section class="pricing-hero bg-section-1">
+            <div class="container">
+                <h1 class="fade-in">Choose Your Plan</h1>
+                <p class="fade-in" style="text-align: center; max-width: 800px; margin: 0 auto;">Select the plan that best fits your goals and start your earning journey today</p>
+            </div>
+        </section>
+
+        <section class="pricing-full bg-section-2">
+            <div class="container">
+                <div class="pricing-container">
+                    <div class="pricing-card fade-in" data-plan="silver">
+                        <h3>Silver Plan</h3>
+                        <div class="price">15,000<span> FCFA</span></div>
+                        <ul class="pricing-features">
+                            <li>Basic walk-to-earn rewards</li>
+                            <li>Access to community discussions</li>
+                            <li>Entry-level games</li>
+                            <li>Standard customer support</li>
+                            <li class="not-included">Content sharing rewards</li>
+                            <li class="not-included">Voice yaps commissions</li>
+                            <li class="not-included">Premium contests access</li>
+                        </ul>
+                        <a href="#" class="btn-secondary select-plan-btn">Select Plan</a>
+                    </div>
+                    <div class="pricing-card popular fade-in" data-plan="gold">
+                        <h3>Gold Plan</h3>
+                        <div class="price">30,000<span> FCFA</span></div>
+                        <ul class="pricing-features">
+                            <li>Premium walk-to-earn multipliers</li>
+                            <li>Access to all community features</li>
+                            <li>All games unlocked</li>
+                            <li>Priority customer support</li>
+                            <li>Content sharing rewards</li>
+                            <li>Voice yaps commissions</li>
+                            <li class="not-included">Premium contests access</li>
+                        </ul>
+                        <a href="#" class="btn-primary select-plan-btn">Select Plan</a>
+                    </div>
+                    <div class="pricing-card featured fade-in" data-plan="diamond">
+                        <h3>Diamond Plan</h3>
+                        <div class="price">50,000<span> FCFA</span></div>
+                        <ul class="pricing-features">
+                            <li>Maximum walk-to-earn multipliers</li>
+                            <li>Exclusive community access</li>
+                            <li>All games with premium rewards</li>
+                            <li>24/7 dedicated support</li>
+                            <li>Enhanced content sharing rewards</li>
+                            <li>Premium voice yaps commissions</li>
+                            <li>Full access to all contests</li>
+                        </ul>
+                        <a href="#" class="btn-secondary select-plan-btn">Select Plan</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Merchants Page -->
+    <div id="merchants" class="page">
+        <section class="merchants-hero bg-section-1">
+            <div class="container">
+                <h1 class="fade-in">Get Your Activation Key</h1>
+                <p class="fade-in" style="text-align: center; max-width: 800px; margin: 0 auto;">Ready to join? First, you'll need an activation key. You can get one instantly by selecting a plan or by contacting our verified merchant directly.</p>
+            </div>
+        </section>
+
+        <section class="pricing-full bg-section-2">
+            <div class="container">
+                <h2 class="fade-in">Choose Your Plan</h2>
+                <div class="pricing-container">
+                    <div class="pricing-card fade-in" data-plan="silver">
+                        <h3>Silver Plan</h3>
+                        <div class="price">15,000<span> FCFA</span></div>
+                        <ul class="pricing-features">
+                            <li>Basic walk-to-earn rewards</li>
+                            <li>Access to community discussions</li>
+                            <li>Entry-level games</li>
+                            <li>Standard customer support</li>
+                            <li class="not-included">Content sharing rewards</li>
+                            <li class="not-included">Voice yaps commissions</li>
+                            <li class="not-included">Premium contests access</li>
+                        </ul>
+                        <a href="#" class="btn-secondary select-plan-btn">Select Plan</a>
+                    </div>
+                    <div class="pricing-card popular fade-in" data-plan="gold">
+                        <h3>Gold Plan</h3>
+                        <div class="price">30,000<span> FCFA</span></div>
+                        <ul class="pricing-features">
+                            <li>Premium walk-to-earn multipliers</li>
+                            <li>Access to all community features</li>
+                            <li>All games unlocked</li>
+                            <li>Priority customer support</li>
+                            <li>Content sharing rewards</li>
+                            <li>Voice yaps commissions</li>
+                            <li class="not-included">Premium contests access</li>
+                        </ul>
+                        <a href="#" class="btn-primary select-plan-btn">Select Plan</a>
+                    </div>
+                    <div class="pricing-card featured fade-in" data-plan="diamond">
+                        <h3>Diamond Plan</h3>
+                        <div class="price">50,000<span> FCFA</span></div>
+                        <ul class="pricing-features">
+                            <li>Maximum walk-to-earn multipliers</li>
+                            <li>Exclusive community access</li>
+                            <li>All games with premium rewards</li>
+                            <li>24/7 dedicated support</li>
+                            <li>Enhanced content sharing rewards</li>
+                            <li>Premium voice yaps commissions</li>
+                            <li>Full access to all contests</li>
+                        </ul>
+                        <a href="#" class="btn-secondary select-plan-btn">Select Plan</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="merchants-full bg-section-3">
+            <div class="container">
+                <div class="merchant-card fade-in">
+                    <h3>How to Get Your Activation Key</h3>
+                    <p>To begin your earning journey with Omnira, you need an activation key. Activation keys give you access to the Omnira platform and all its earning features based on your selected plan.</p>
+                    <p>You have two options to get your activation key:</p>
+                    <ol style="text-align: left; margin: 1.5rem 0; padding-left: 1.5rem;">
+                        <li style="margin-bottom: 1rem;">Select a plan from above and get your key instantly after payment</li>
+                        <li>Contact our verified merchant directly to purchase a key</li>
+                    </ol>
+                </div>
+
+                <h2 class="fade-in" style="margin-top: 4rem;">Our Verified Merchant</h2>
+                
+                <div class="merchant-info fade-in" style="margin-top: 2rem;">
+                    <div class="merchant-details">
+                        <h4>Gracey Store <span class="verified-badge">Verified</span></h4>
+                        <p>Trusted merchant with 500+ successful activations</p>
+                        <p>Response time: Within 30 minutes</p>
+                        <p>Rating: ★★★★★ (4.9/5.0)</p>
+                    </div>
+                    <a href="https://t.me/omnira_support" class="btn-primary">Get Key</a>
+                </div>
+
+                <div style="text-align: center; margin-top: 3rem;">
+                    <p>Already have a key?</p>
+                    <a href="#" class="btn-secondary" id="register-now-btn">Register Now</a>
+                </div>
+
+                <!-- Registration Form -->
+                <div id="registration-form" class="modal">
+                    <div class="modal-content">
+                        <button class="close-modal" id="closeRegistrationForm">&times;</button>
+                        <h3>Register with Your Activation Key</h3>
+                        <form id="activationForm">
+                            <div class="form-group">
+                                <label for="name">Full Name</label>
+                                <input type="text" id="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="activationKey">Activation Key</label>
+                                <input type="text" id="activationKey" required placeholder="Enter your activation key">
+                            </div>
+                            <button type="submit" class="btn-primary" style="width: 100%;">Complete Registration</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- FAQ Page -->
+    <div id="faq" class="page">
+        <section class="faq-hero bg-section-1">
+            <div class="container">
+                <h1 class="fade-in">Frequently Asked Questions</h1>
+                <p class="fade-in" style="text-align: center; max-width: 800px; margin: 0 auto;">Find answers to the most common questions about Omnira</p>
+            </div>
+        </section>
+
+        <section class="faq-full bg-section-2">
+            <div class="container">
+                <div class="faq-container">
+                    <div class="faq-item fade-in">
+                        <div class="faq-question">How do I get started with Omnira?</div>
+                        <div class="faq-answer">
+                            <p>To get started, you need to purchase an activation key either directly through our plans or from a trusted merchant. Once you have your key, you can create your account and start earning immediately.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item fade-in">
+                        <div class="faq-question">How much can I realistically earn with Omnira?</div>
+                        <div class="faq-answer">
+                            <p>Earnings vary based on your activity level and the plan you choose. Active users on our Silver plan typically earn 10,000-30,000 FCFA monthly, while Gold and Diamond users can earn 50,000-150,000 FCFA or more with consistent participation.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item fade-in">
+                        <div class="faq-question">How do I withdraw my earnings?</div>
+                        <div class="faq-answer">
+                            <p>You can withdraw your earnings through mobile money (Orange Money, MTN Mobile Money) or bank transfer. Withdrawals typically process within 24-48 hours.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item fade-in">
+                        <div class="faq-question">Is Omnira available in my country?</div>
+                        <div class="faq-answer">
+                            <p>Omnira is currently available in all West African countries with plans to expand across Africa. We support multiple currencies including FCFA, Naira, and Cedis.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item fade-in">
+                        <div class="faq-question">What makes Omnira different from other earning platforms?</div>
+                        <div class="faq-answer">
+                            <p>Omnira combines multiple earning methods in one platform - from gaming and content creation to fitness tracking. Our diverse approach means you're not limited to one type of activity, maximizing your earning potential.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item fade-in">
+                        <div class="faq-question">How secure is my personal information?</div>
+                        <div class="faq-answer">
+                            <p>We take data security seriously. All personal information is encrypted and stored securely. We never share your data with third parties without your explicit consent.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item fade-in">
+                        <div class="faq-question">Can I upgrade my plan later?</div>
+                        <div class="faq-answer">
+                            <p>Yes, you can upgrade your plan at any time. The remaining value of your current plan will be applied toward the cost of the upgrade.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item fade-in">
+                        <div class="faq-question">What happens if I lose my activation key?</div>
+                        <div class="faq-answer">
+                            <p>If you lose your activation key, please contact our support team with your purchase details. We'll help you recover your key or issue a replacement if necessary.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Payment Modal -->
+    <div class="modal" id="paymentModal">
+        <div class="modal-content">
+            <button class="close-modal" id="closeModal">&times;</button>
+            <h3>Complete Your Payment</h3>
+            <p>You've selected the <span id="selectedPlan">Gold</span> Plan for <span id="planPrice">30,000 FCFA</span></p>
+            
+            <div class="payment-options">
+                <div class="payment-option">
+                    <input type="radio" id="mtn" name="payment" value="mtn">
+                    <label for="mtn">
+                        <div class="payment-icon">MTN</div>
+                        <div>
+                            <strong>MTN Mobile Money</strong>
+                            <p>Pay with your MTN mobile money account</p>
+                        </div>
+                    </label>
+                </div>
+                <div class="payment-option">
+                    <input type="radio" id="orange" name="payment" value="orange">
+                    <label for="orange">
+                        <div class="payment-icon">OM</div>
+                        <div>
+                            <strong>Orange Money</strong>
+                            <p>Pay with your Orange mobile money account</p>
+                        </div>
+                    </label>
+                </div>
+                <div class="payment-option">
+                    <input type="radio" id="bank" name="payment" value="bank">
+                    <label for="bank">
+                        <div class="payment-icon">₦</div>
+                        <div>
+                            <strong>Bank Transfer (Nigeria)</strong>
+                            <p>Pay via bank transfer for Nigerian users</p>
+                        </div>
+                    </label>
+                </div>
+            </div>
+            
+            <button class="btn-primary" style="width: 100%; margin-top: 2rem;">Proceed to Payment</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-column">
+                    <h4>Omnira</h4>
+                    <p>Your gateway to innovative earning opportunities and lifestyle rewards.</p>
+                    <div class="social-links">
+                        <a href="#"><span>f</span></a>
+                        <a href="#"><span>t</span></a>
+                        <a href="#"><span>in</span></a>
+                        <a href="#"><span>ig</span></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="#" onclick="showPage('home')">Home</a></li>
+                        <li><a href="#" onclick="showPage('about')">About</a></li>
+                        <li><a href="#" onclick="showPage('features')">Features</a></li>
+                        <li><a href="#" onclick="showPage('pricing')">Pricing</a></li>
+                        <li><a href="#" onclick="showPage('merchants')">Merchants</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Resources</h4>
+                    <ul class="footer-links">
+                        <li><a href="#" onclick="showPage('blog')">Blog</a></li>
+                        <li><a href="#">Tutorials</a></li>
+                        <li><a href="#">Webinars</a></li>
+                        <li><a href="#">Documentation</a></li>
+                        <li><a href="#" onclick="showPage('faq')">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column newsletter">
+                    <h4>Newsletter</h4>
+                    <p>Subscribe to get updates on new features and earning opportunities.</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Your email address" required>
+                        <button type="submit">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Omnira. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Page Navigation
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show selected page
+            document.getElementById(pageId).classList.add('active');
+            
+            // Close mobile menu if open
+            mobileMenu.classList.remove('active');
+            hamburger.textContent = '☰';
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Mobile menu toggle
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const header = document.getElementById('header');
+
+        hamburger.addEventListener('click', () => {
+            mobileMenu.classList.toggle('active');
+            hamburger.textContent = mobileMenu.classList.contains('active') ? '✕' : '☰';
+            
+            // Prevent body scrolling when menu is open
+            document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : 'auto';
+        });
+
+        // Close mobile menu when clicking on a link
+        const mobileLinks = document.querySelectorAll('.mobile-nav-links a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                hamburger.textContent = '☰';
+                document.body.style.overflow = 'auto';
+            });
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // FAQ accordion
+        const faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            question.addEventListener('click', () => {
+                // Close all other items
+                faqItems.forEach(otherItem => {
+                    if (otherItem !== item) {
+                        otherItem.classList.remove('active');
+                    }
+                });
+                
+                // Toggle current item
+                item.classList.toggle('active');
+            });
+
+            // Keyboard accessibility
+            question.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    item.classList.toggle('active');
+                }
+            });
+        });
+
+        // Start Now buttons - redirect to Telegram merchant
+        const startNowButtons = document.querySelectorAll('.start-now-btn');
+        startNowButtons.forEach(button => {
+            button.addEventListener('click', (e) => {
+                e.preventDefault();
+                window.open('https://t.me/omnira_support', '_blank');
+            });
+        });
+
+        // Blog functionality
+        const blogCards = document.querySelectorAll('.blog-card');
+        const blogDetails = document.querySelectorAll('.blog-full');
+        
+        blogCards.forEach(card => {
+            card.addEventListener('click', (e) => {
+                if (e.target.classList.contains('btn-secondary') || e.target.classList.contains('read-more-btn')) {
+                    const blogId = card.getAttribute('data-blog');
+                    showBlogDetail(blogId);
+                }
+            });
+        });
+
+        function showBlogDetail(blogId) {
+            // Hide all blog details
+            blogDetails.forEach(detail => {
+                detail.classList.remove('active');
+            });
+            
+            // Show selected blog detail
+            document.getElementById(`blog-detail-${blogId}`).classList.add('active');
+            
+            // Scroll to top of blog detail
+            document.getElementById(`blog-detail-${blogId}`).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function hideBlogDetail() {
+            // Hide all blog details
+            blogDetails.forEach(detail => {
+                detail.classList.remove('active');
+            });
+        }
+
+        // Payment Modal
+        const modal = document.getElementById('paymentModal');
+        const closeModal = document.getElementById('closeModal');
+        const selectPlanButtons = document.querySelectorAll('.select-plan-btn');
+        const selectedPlanElement = document.getElementById('selectedPlan');
+        const planPriceElement = document.getElementById('planPrice');
+
+        selectPlanButtons.forEach(button => {
+            button.addEventListener('click', (e) => {
+                e.preventDefault();
+                const planCard = button.closest('.pricing-card');
+                const planName = planCard.querySelector('h3').textContent;
+                const planPrice = planCard.querySelector('.price').textContent;
+                
+                selectedPlanElement.textContent = planName;
+                planPriceElement.textContent = planPrice;
+                
+                modal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+        });
+
+        closeModal.addEventListener('click', () => {
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        });
+
+        // Close modal when clicking outside
+        window.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Registration Form
+        const registerNowBtn = document.getElementById('register-now-btn');
+        const registrationForm = document.getElementById('registration-form');
+        const closeRegistrationForm = document.getElementById('closeRegistrationForm');
+        const activationForm = document.getElementById('activationForm');
+
+        registerNowBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            registrationForm.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+
+        closeRegistrationForm.addEventListener('click', () => {
+            registrationForm.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        });
+
+        activationForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Registration submitted! We will process your activation key shortly.');
+            registrationForm.classList.remove('active');
+            document.body.style.overflow = 'auto';
+            activationForm.reset();
+        });
+
+        // Close registration form when clicking outside
+        window.addEventListener('click', (e) => {
+            if (e.target === registrationForm) {
+                registrationForm.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Intersection Observer for fade-in animations
+        const fadeElements = document.querySelectorAll('.fade-in');
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+
+        fadeElements.forEach(element => {
+            observer.observe(element);
+        });
+    </script>
+</body>
+</html>
